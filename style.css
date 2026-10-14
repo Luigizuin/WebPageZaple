@@ -461,6 +461,19 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   font: 800 20px/1 var(--f-display); letter-spacing: -.03em;
 }
 .views small { font: 600 13px/1 var(--f-display); letter-spacing: 0; opacity: .75; }
+/* Sonido de cada video de Resultados: se activa con un toque */
+.clip-sound {
+  position: absolute; right: 12px; bottom: 12px;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(0, 0, 0, .55); backdrop-filter: blur(10px);
+  transition: background-color .25s, scale .25s;
+}
+.clip-media:hover .clip-sound { background: rgba(0, 0, 0, .8); scale: 1.08; }
+.clip-sound svg { width: 18px; height: 18px; }
+.clip-sound .sound-waves { display: none; }
+.clip-media.is-audible .clip-sound { background: var(--violet); }
+.clip-media.is-audible .clip-sound .sound-waves { display: block; }
+.clip-media.is-audible .clip-sound .sound-x { display: none; }
 .clip-who { display: flex; align-items: center; gap: 10px; }
 .clip-who img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 .clip-who strong { display: block; font: 700 15px/1.2 var(--f-display); }

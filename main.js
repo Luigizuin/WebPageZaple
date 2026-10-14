@@ -98,33 +98,35 @@
   }, { threshold: .35 });
   document.querySelectorAll('.clip video, .frame video').forEach(v => { v.removeAttribute('autoplay'); videoObserver.observe(v); });
 
-  // --- Sonido: suena sólo el video más visible y pasa al siguiente al scrollear.
-  // Tocar un video lo silencia (y tocarlo de nuevo lo vuelve a activar).
+  // --- Sonido ---
+  // Hero y Proceso: suena el video que más se ve y el sonido pasa al siguiente al scrollear.
+  // Resultados: sólo suena el video que se toca, mientras siga a la vista.
+  // Tocar un video que suena lo silencia. Al irse de la pestaña se calla todo.
   // Si el navegador bloquea el sonido sin interacción, arranca con el primer clic o tecla.
   const heroVideo = document.getElementById('hero-video');
   const soundBtn = document.getElementById('sound-btn');
-  const players = [...document.querySelectorAll('.phone, .frame, .clip-media')]
-    .map(box => ({ box, video: box.querySelector('video') }));
+  const autoBoxes = [...document.querySelectorAll('.phone, .frame')];
+  const clipBoxes = [...document.querySelectorAll('.clip-media')];
   let soundOn = true, audible = null, waitingGesture = false;
 
-  function syncSoundBtn() {
-    const on = !heroVideo.muted;
-    soundBtn.setAttribute('aria-pressed', String(on));
-    soundBtn.querySelector('.sound-label').textContent = on ? 'Silenciar' : 'Activar sonido';
+  const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sound-x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  clipBoxes.forEach(box => box.insertAdjacentHTML('beforeend', `<button class="clip-sound" type="button" aria-pressed="false" aria-label="Escuchar este video">${speakerIcon}</button>`));
+
+  function visibleShare(box) {
+    const r = box.getBoundingClientRect();
+    const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    return w * h / (r.width * r.height || 1);
   }
-  function mostVisible() {
-    let best = null, bestScore = 0;
-    for (const { box, video } of players) {
-      const r = box.getBoundingClientRect();
-      const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
-      const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
-      const visible = w * h / (r.width * r.height || 1);
-      if (visible < .6) continue;
-      // Si hay varios enteros en pantalla, gana el más cercano al centro
-      const score = visible - Math.abs(r.left + r.width / 2 - innerWidth / 2) / innerWidth;
-      if (score > bestScore) { best = video; bestScore = score; }
+  function syncSoundUI() {
+    const heroOn = !heroVideo.muted;
+    soundBtn.setAttribute('aria-pressed', String(heroOn));
+    soundBtn.querySelector('.sound-label').textContent = heroOn ? 'Silenciar' : 'Activar sonido';
+    for (const box of clipBoxes) {
+      const on = box.querySelector('video') === audible && !audible.muted;
+      box.classList.toggle('is-audible', on);
+      box.querySelector('.clip-sound').setAttribute('aria-pressed', String(on));
     }
-    return best;
   }
   function setAudible(video) {
     if (audible) audible.muted = true;
@@ -133,14 +135,20 @@
       video.muted = false;
       video.play().catch(() => {
         video.muted = true; video.play().catch(() => {});
-        audible = null; waitingGesture = true; syncSoundBtn();
+        audible = null; waitingGesture = true; syncSoundUI();
       });
     }
-    syncSoundBtn();
+    syncSoundUI();
   }
   function updateSound() {
-    if (waitingGesture) return;
-    const next = soundOn ? mostVisible() : null;
+    if (waitingGesture || document.hidden) return;
+    // Un video de Resultados elegido con un toque suena mientras siga a la vista
+    if (audible && audible.closest('.clip-media') && visibleShare(audible.parentElement) >= .5) return;
+    let next = null, best = .6;
+    if (soundOn) for (const box of autoBoxes) {
+      const share = visibleShare(box);
+      if (share >= best) { next = box.querySelector('video'); best = share; }
+    }
     if (next !== audible) setAudible(next);
   }
   let soundTicking = false;
@@ -163,10 +171,18 @@
     soundOn = video.muted;
     setAudible(soundOn ? video : null);
   }
-  players.forEach(({ box, video }) => box.addEventListener('click', e => {
-    if (!e.target.closest('button, a')) toggleSound(video);
+  [...autoBoxes, ...clipBoxes].forEach(box => box.addEventListener('click', e => {
+    if (!e.target.closest('a, .sound-btn')) toggleSound(box.querySelector('video'));
   }));
   soundBtn.addEventListener('click', () => toggleSound(heroVideo));
+
+  // Al cambiar de pestaña se calla; al volver, sigue sonando el mismo video
+  document.addEventListener('visibilitychange', () => {
+    if (!audible) return;
+    audible.muted = document.hidden;
+    if (!document.hidden) audible.play().catch(() => {});
+    syncSoundUI();
+  });
 
   // --- Nav: se esconde al bajar, vuelve al subir; link activo ---
   const nav = document.getElementById('nav');
