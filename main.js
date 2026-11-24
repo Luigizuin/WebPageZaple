@@ -260,4 +260,20 @@
   });
   dialog.querySelector('.vd-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+  // --- Medición: qué hace la gente antes de irse (eventos de Google Analytics) ---
+  // "contacto" es el que importa: marcarlo como evento clave en GA4.
+  const medir = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a, .voice');
+    if (!a) return;
+    const lugar = a.closest('#contacto') ? 'contacto' : a.closest('footer') ? 'pie' : a.closest('#voice-dialog') ? 'speaker' : 'pagina';
+    const href = a.getAttribute('href') || '';
+    if (a.classList.contains('voice')) medir('ver_speaker', { speaker: a.dataset.name });
+    else if (a.classList.contains('clip-link')) medir('ver_clip', { link_url: href });
+    else if (a.classList.contains('vd-link')) medir('ver_red_speaker', { speaker: dialog.querySelector('.vd-name').textContent, link_url: href });
+    else if (href.startsWith('mailto:')) medir('contacto', { metodo: 'email', lugar });
+    else if (href.includes('linkedin.com/company/zapletech')) medir('contacto', { metodo: 'linkedin', lugar });
+    else if (href.includes('instagram.com/zapletech')) medir('contacto', { metodo: 'instagram', lugar });
+  });
 })();
