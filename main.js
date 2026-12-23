@@ -95,8 +95,8 @@
 
   // --- Videos: nada se baja hasta que hace falta ---
   // Cada video trae preload="none" y su portada en data-poster. Cuando la sección se acerca
-  // se piden las portadas, y de los clips se va adelantando la bajada de los que siguen,
-  // para que al llegar ya arranquen. Con "ahorro de datos" activado no se adelanta nada.
+  // se piden las portadas, y de los clips se va adelantando la bajada del que sigue,
+  // para que al llegar ya arranque (uno solo: más le sacan la conexión a las fotos). Con "ahorro de datos" activado no se adelanta nada.
   const saveData = !!navigator.connection?.saveData;
   const showPoster = v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
   const warmUp = v => { if (!v) return; showPoster(v); if (!saveData && v.preload === 'none') v.preload = 'auto'; };
@@ -114,15 +114,16 @@
       showPoster(v);
       v.play().catch(() => {});
       const i = clips.indexOf(v);
-      if (i >= 0) { warmUp(clips[i + 1]); warmUp(clips[i + 2]); }
+      if (i >= 0) warmUp(clips[i + 1]);
     }
   }, { threshold: .35 });
   whenLoaded(() => {
     document.querySelectorAll('.phone video, .clip video, .frame video').forEach(v => videoObserver.observe(v));
+    // La foto del equipo y las caritas pesan poco: se piden ya, antes de que los videos ocupen la conexión
+    if (!saveData) document.querySelectorAll('.about-photo img, .clip-who img, .v-avatar').forEach(img => { img.loading = 'eager'; });
     whenNear(story, '20% 0px', () => warmUp(storyVideo));
     whenNear(results, '150% 0px', () => {
       clips.forEach(showPoster); clips.slice(0, 2).forEach(warmUp);
-      results.querySelectorAll('.clip-who img').forEach(img => { img.loading = 'eager'; }); // el desplazamiento horizontal las dejaría para último momento
     });
   });
 
