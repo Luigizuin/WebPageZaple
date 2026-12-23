@@ -3,29 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zaple — Grandes ideas, en formato corto</title>
-  <meta name="description" content="Convertimos podcasts, charlas y entrevistas en shorts que el algoritmo empuja y la gente comparte. Más de 254 millones de views generadas para speakers y referentes.">
+  <title>Edición de shorts y reels para speakers | Zaple</title>
+  <meta name="description" content="Convertimos tus podcasts, charlas y entrevistas en shorts y reels que la gente comparte. Más de 254 millones de views para speakers y referentes.">
+  <link rel="canonical" href="https://zaple-tech.com/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="Zaple">
   <meta property="og:title" content="Zaple — Grandes ideas, en formato corto">
   <meta property="og:description" content="Más de 254 millones de views generadas convirtiendo podcasts, charlas y entrevistas en shorts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zaple-tech.com/">
   <meta property="og:image" content="https://zaple-tech.com/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zaple: grandes ideas, en formato corto">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://zaple-tech.com/">
   <meta name="theme-color" content="#07060d">
-  <link rel="icon" href="images/logo-reducido.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/icono-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="images/icono-192.png">
+  <!-- Lo que se ve primero, pedido de entrada -->
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/urbanist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/portadas/video-inicio-b.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQGT61DBQ8"></script>
+  <script src="main.js" defer></script>
+  <!-- Google Analytics: guarda los eventos desde el principio, pero se baja recién cuando la página ya cargó -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-WQGT61DBQ8');
+    addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WQGT61DBQ8';
+        document.head.appendChild(s);
+      }, 1500);
+    });
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://zaple-tech.com/#zaple",
+   "name": "Zaple",
+   "url": "https://zaple-tech.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://zaple-tech.com/images/icono-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://zaple-tech.com/images/og-image.jpg",
+   "description": "Equipo de editores y analistas de video de Córdoba, Argentina, que convierte podcasts, charlas y entrevistas en shorts y reels para speakers, divulgadores y referentes.",
+   "email": "info@zaple-tech.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressCountry": "AR"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "info@zaple-tech.com",
+    "availableLanguage": "es"
+   },
+   "sameAs": [
+    "https://www.instagram.com/zapletech/",
+    "https://www.linkedin.com/company/zapletech/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://zaple-tech.com/#web",
+   "name": "Zaple",
+   "url": "https://zaple-tech.com/",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://zaple-tech.com/#zaple"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://zaple-tech.com/#servicio",
+   "name": "Edición de shorts y reels para speakers",
+   "serviceType": "Edición de video corto",
+   "description": "De una hora de charla, podcast o entrevista salen 4 a 6 reels: vemos el episodio completo, elegimos los momentos, armamos la estructura y editamos cortes, subtítulos, música y zooms.",
+   "provider": {
+    "@id": "https://zaple-tech.com/#zaple"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Speakers, consultores, divulgadores y referentes"
+   }
+  }
+ ]
+}
   </script>
 </head>
 <body>
@@ -35,7 +111,7 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#inicio" class="nav-logo" aria-label="Zaple, inicio"><img src="images/logo-zaple.png" alt="Zaple" width="72" height="24"></a>
+    <a href="#inicio" class="nav-logo" aria-label="Zaple, inicio"><img src="images/logo-zaple.webp" alt="Zaple" width="72" height="24"></a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#proceso">Proceso</a>
       <a href="#resultados">Resultados</a>
@@ -56,18 +132,18 @@
             <span class="line"><span class="load-in" style="--d:1">Grandes ideas,</span></span>
             <span class="line"><em class="load-in grad-text" style="--d:2">en formato corto.</em></span>
           </h1>
-          <p class="hero-sub load-in" style="--d:3">Convertimos tus podcasts, charlas y entrevistas en shorts que el algoritmo empuja y la gente comparte.</p>
+          <p class="hero-sub load-in" style="--d:3">Convertimos tus podcasts, charlas y entrevistas en shorts y reels que el algoritmo empuja y la gente comparte.</p>
           <div class="hero-ctas load-in" style="--d:4">
             <a class="btn btn-primary magnetic" href="#contacto">Quiero potenciar mi voz <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="#resultados">Ver resultados</a>
           </div>
           <div class="hero-proof load-in" style="--d:5">
             <div class="avatars" aria-hidden="true">
-              <img src="images/clients/santi-bilinkis.jpg" alt="">
-              <img src="images/clients/claudio-zuchovicki-avatar.jpg" alt="">
-              <img src="images/clients/mateo-salvatto.jpg" alt="">
-              <img src="images/clients/andres-rieznik.jpg" alt="">
-              <img src="images/clients/meli-masnatta.jpg" alt="">
+              <img src="images/mini/santi-bilinkis.webp" alt="" width="34" height="34">
+              <img src="images/mini/claudio-zuchovicki-avatar.webp" alt="" width="34" height="34">
+              <img src="images/mini/mateo-salvatto.webp" alt="" width="34" height="34">
+              <img src="images/mini/andres-rieznik.webp" alt="" width="34" height="34">
+              <img src="images/mini/meli-masnatta.webp" alt="" width="34" height="34">
             </div>
             <p><strong>+254M de views</strong> generadas para nuestros clientes</p>
           </div>
@@ -75,7 +151,7 @@
 
         <div class="hero-visual load-in" style="--d:2">
           <div class="phone">
-            <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="images/posters/video-inicio-b.jpg" src="videos/video-inicio-b.mp4"></video>
+            <video id="hero-video" muted loop playsinline preload="none" width="720" height="1280" poster="images/portadas/video-inicio-b.webp" src="videos/video-inicio-b.mp4"></video>
             <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sound-x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               <span class="sound-label">Activar sonido</span>
@@ -84,7 +160,7 @@
         </div>
       </div>
 
-      <a href="#proceso" class="scroll-hint" aria-label="Bajar a la siguiente sección"><span>Scrolleá</span><i></i></a>
+      <a href="#proceso" class="scroll-hint" aria-label="Scrolleá a la siguiente sección"><span>Scrolleá</span><i></i></a>
     </section>
 
     <!-- ============ MARQUEE ============ -->
@@ -149,7 +225,7 @@
 
         <div class="story-stage">
           <div class="frame">
-            <video muted loop playsinline autoplay preload="metadata" poster="images/posters/video-inicio-a.jpg" src="videos/video-inicio-a.mp4"></video>
+            <video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/video-inicio-a.webp" src="videos/video-inicio-a.mp4"></video>
             <div class="tag-long">
               <span class="tag-long-pill"><span class="rec"></span> Podcast original · 1:12:44</span>
               <span class="tag-long-hint">Scrolleá para convertirlo en short ↓</span>
@@ -180,77 +256,77 @@
         <div class="results-track">
           <header class="results-head">
             <p class="kicker">Resultados</p>
-            <h2 class="big-number">+<span class="count" data-to="254">0</span>M</h2>
+            <h2 class="big-number">+<span class="count" data-to="254">254</span>M</h2>
             <p class="results-lead">views generadas para nuestros clientes. Detrás de cada una hay una decisión de edición.</p>
             <p class="results-hint" aria-hidden="true">Seguí scrolleando →</p>
           </header>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/santi-bilinkis.jpg" src="videos/santi-bilinkis.mp4"></video><span class="views">+41.2M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/santi-bilinkis.jpg" alt=""><div><strong>Santi Bilinkis</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/santi-bilinkis.webp" src="videos/santi-bilinkis.mp4"></video><span class="views">+41.2M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/santi-bilinkis.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Santi Bilinkis</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Elegimos una historia icónica</li><li>Música que acompaña el sentimiento de la anécdota</li><li>Recorte de interrupciones y desvíos para mantener el ritmo</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DSnR1i1Ck6l/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/video-7.jpg" src="videos/video-7.mp4"></video><span class="views">+1.8M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/claudio-zuchovicki.jpg" alt=""><div><strong>Claudio Zuchovicki</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="540" height="960" data-poster="images/portadas/video-7.webp" src="videos/video-7.mp4"></video><span class="views">+1.8M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/claudio-zuchovicki.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Claudio Zuchovicki</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Ejemplo claro, ideal para su público</li><li>Estructura armada para retener</li><li>Edición acorde al mensaje</li></ul>
             <a class="clip-link" href="https://www.instagram.com/p/DEjRFtfMH9_/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/video-1.jpg" src="videos/video-1.mp4"></video><span class="views">+1.3M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/pato-jebsen.jpg" alt=""><div><strong>Pato Jebsen</strong><span>TikTok</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="540" height="960" data-poster="images/portadas/video-1.webp" src="videos/video-1.mp4"></video><span class="views">+1.3M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/pato-jebsen.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Pato Jebsen</strong><span>TikTok</span></div></div>
             <ul class="why"><li>Promete una historia impactante</li><li>Historia "relatable" con música</li><li>Reflexión final que genera debate</li></ul>
             <a class="clip-link" href="https://www.tiktok.com/@patriciajebsen/video/7483923666703600902" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/mateo-salvatto.jpg" src="videos/mateo-salvatto.mp4"></video><span class="views">+10.3M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/mateo-salvatto.jpg" alt=""><div><strong>Mateo Salvatto</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/mateo-salvatto.webp" src="videos/mateo-salvatto.mp4"></video><span class="views">+10.3M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/mateo-salvatto.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Mateo Salvatto</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Figura reconocida en medios en el primer segundo</li><li>El título anticipa y enfatiza el mensaje</li><li>Imágenes de un proceso llamativo para retener</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DbJly6LCYlv/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/andres-rieznik.jpg" src="videos/andres-rieznik.mp4"></video><span class="views">+15.1M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/andres-rieznik.jpg" alt=""><div><strong>Andrés Rieznik</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/andres-rieznik.webp" src="videos/andres-rieznik.mp4"></video><span class="views">+15.1M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/andres-rieznik.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Andrés Rieznik</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Gancho visual y soporte de imágenes más adelante</li><li>Música que da una sensación de misterio</li><li>Estructura apoyada en un experimento visual y storytelling</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DZSnIJTu2hr/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/fabricio-ballarini.jpg" src="videos/fabricio-ballarini.mp4"></video><span class="views">+9.9M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/fabricio-ballarini.jpg" alt=""><div><strong>Fabricio Ballarini</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/fabricio-ballarini.webp" src="videos/fabricio-ballarini.mp4"></video><span class="views">+9.9M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/fabricio-ballarini.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Fabricio Ballarini</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Tema viral al inicio y contraintuición rápida</li><li>Recorte diseñado para retener con storytelling</li><li>Explicación visual que acompaña una teoría compleja</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DcwvNBFRkuq/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/jonatan-loidi.jpg" src="videos/jonatan-loidi.mp4"></video><span class="views">+6.8M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/jonatan-loidi.jpg" alt=""><div><strong>Jonatan Loidi</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/jonatan-loidi.webp" src="videos/jonatan-loidi.mp4"></video><span class="views">+6.8M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/jonatan-loidi.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Jonatan Loidi</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Gancho apuntado directo a la audiencia, con movimiento al inicio</li><li>Diseño sonoro y visual que cuenta una historia</li><li>Estructura y recorte que mantienen la atención</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DOs07r_EQc9/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/video-3.jpg" src="videos/video-3.mp4"></video><span class="views">+400K <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/ale-melamed.jpg" alt=""><div><strong>Ale Melamed</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="540" height="960" data-poster="images/portadas/video-3.webp" src="videos/video-3.mp4"></video><span class="views">+400K <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/ale-melamed.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Ale Melamed</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Afirmación polémica al inicio</li><li>La reflexión abre el debate</li><li>Música que marca la gravedad</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DGOU8l2qr-l/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/tomi-balmaceda.jpg" src="videos/tomi-balmaceda.mp4"></video><span class="views">+437K <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/tomi-balmaceda.jpg" alt=""><div><strong>Tomi Balmaceda</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/tomi-balmaceda.webp" src="videos/tomi-balmaceda.mp4"></video><span class="views">+437K <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/tomi-balmaceda.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Tomi Balmaceda</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Gancho inicial con imagen</li><li>Storytelling apoyado en la promesa del título</li><li>Énfasis en frases clave y storytelling visual</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DZ4gDxFAY3x/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
 
           <article class="clip">
-            <div class="clip-media"><video muted loop playsinline preload="metadata" poster="images/posters/meli-masnatta.jpg" src="videos/meli-masnatta.mp4"></video><span class="views">+1M <small>views</small></span></div>
-            <div class="clip-who"><img src="images/clients/meli-masnatta.jpg" alt=""><div><strong>Meli Masnatta</strong><span>Instagram Reels</span></div></div>
+            <div class="clip-media"><video muted loop playsinline preload="none" width="720" height="1280" data-poster="images/portadas/meli-masnatta.webp" src="videos/meli-masnatta.mp4"></video><span class="views">+1M <small>views</small></span></div>
+            <div class="clip-who"><img src="images/mini/meli-masnatta.webp" alt="" width="36" height="36" loading="lazy"><div><strong>Meli Masnatta</strong><span>Instagram Reels</span></div></div>
             <ul class="why"><li>Elección de un tema ampliamente debatido</li><li>Ilustración visual de la historia</li><li>Recorte fino para mantener el ritmo</li></ul>
             <a class="clip-link" href="https://www.instagram.com/reel/DbqudkJpOw_/" target="_blank" rel="noopener noreferrer">Ver en redes ↗</a>
           </article>
@@ -268,32 +344,32 @@
       </header>
 
       <ul class="voice-list">
-        <li class="reveal"><button class="voice" type="button" data-name="Santi Bilinkis" data-img="images/clients/santi-bilinkis.jpg" data-title="Tecnólogo y emprendedor" data-link="https://www.instagram.com/s.bilinkis/" data-desc="Autor y conferencista, Santi es una de las voces más influyentes sobre el impacto de la tecnología en la sociedad. Explora cómo la innovación transforma nuestras vidas, el trabajo y el futuro de la humanidad."><span class="v-idx">01</span><img class="v-avatar" src="images/clients/santi-bilinkis.jpg" alt=""><span class="v-text"><span class="v-name">Santi Bilinkis</span><span class="v-role">Tecnólogo y emprendedor</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Claudio Zuchovicki" data-img="images/clients/claudio-zuchovicki.jpg" data-title="Analista financiero" data-link="https://www.instagram.com/czuchovicki/" data-desc="Gerente de Desarrollo de la Bolsa de Comercio de Buenos Aires, Claudio es un destacado analista financiero que traduce la complejidad de los mercados a un lenguaje accesible para todos."><span class="v-idx">02</span><img class="v-avatar" src="images/clients/claudio-zuchovicki.jpg" alt=""><span class="v-text"><span class="v-name">Claudio Zuchovicki</span><span class="v-role">Analista financiero</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Mateo Salvatto" data-img="images/clients/mateo-salvatto.jpg" data-title="Emprendedor tecnológico y divulgador" data-link="https://www.instagram.com/mateons/" data-desc="Campeón de robótica y fundador de Asteroid Technologies, Mateo creó Háblalo, una app que ayuda a personas con dificultades para comunicarse. Es una de las voces jóvenes más escuchadas sobre tecnología, educación y emprendimiento."><span class="v-idx">03</span><img class="v-avatar" src="images/clients/mateo-salvatto.jpg" alt=""><span class="v-text"><span class="v-name">Mateo Salvatto</span><span class="v-role">Emprendedor tecnológico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Andrés Rieznik" data-img="images/clients/andres-rieznik.jpg" data-title="Físico, neurocientífico y divulgador" data-link="https://www.instagram.com/andresrieznik/" data-desc="Doctor en Física e investigador en neurociencias, Andrés es profesor en la Universidad Torcuato Di Tella y cruza ciencia, matemática y magia para explicar cómo funciona la mente. Conduce La Liga de la Ciencia, ganadora del Martín Fierro."><span class="v-idx">04</span><img class="v-avatar" src="images/clients/andres-rieznik.jpg" alt=""><span class="v-text"><span class="v-name">Andrés Rieznik</span><span class="v-role">Físico, neurocientífico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Fabricio Ballarini" data-img="images/clients/fabricio-ballarini.jpg" data-title="Neurocientífico y divulgador" data-link="https://www.instagram.com/fabballarini/" data-desc="Biólogo e investigador del CONICET, Fabricio estudia cómo funciona la memoria y es autor de 'REC. Por qué recordamos lo que recordamos y olvidamos lo que olvidamos'. Es una voz habitual en radio y televisión, donde acerca la neurociencia a todo el mundo."><span class="v-idx">05</span><img class="v-avatar" src="images/clients/fabricio-ballarini.jpg" alt=""><span class="v-text"><span class="v-name">Fabricio Ballarini</span><span class="v-role">Neurocientífico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Fredi Vivas" data-img="images/clients/fredi-vivas.jpg" data-title="Especialista en inteligencia artificial" data-link="https://www.instagram.com/fredi_vivas/" data-desc="Ingeniero en sistemas y CEO de RockingData, Fredi es autor de tres libros sobre inteligencia artificial, entre ellos '¿Cómo piensan las máquinas?' y 'Generación IA'. Enseña en la Universidad de San Andrés y explica la IA en un lenguaje que entiende todo el mundo."><span class="v-idx">06</span><img class="v-avatar" src="images/clients/fredi-vivas.jpg" alt=""><span class="v-text"><span class="v-name">Fredi Vivas</span><span class="v-role">Especialista en inteligencia artificial</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Joan Cwaik" data-img="images/clients/joan-cwaik.jpg" data-title="Divulgador tecnológico y autor" data-link="https://www.instagram.com/joancwaik/" data-desc="Especialista en tecnologías emergentes y autor de 'El Dilema Humano'. Joan es un referente en la divulgación sobre cómo la inteligencia artificial, la Web3 y la innovación digital están redefiniendo nuestro mundo."><span class="v-idx">07</span><img class="v-avatar" src="images/clients/joan-cwaik.jpg" alt=""><span class="v-text"><span class="v-name">Joan Cwaik</span><span class="v-role">Divulgador tecnológico y autor</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Jonatan Loidi" data-img="images/clients/jonatan-loidi.jpg" data-title="Speaker en liderazgo y experiencia del cliente" data-link="https://www.instagram.com/jonatanloidi/" data-desc="Fundador y CEO de GrupoSet, Jonatan dio más de 700 conferencias en 20 países y es autor de nueve libros. Referente en liderazgo, ventas y experiencia del cliente, fue cuatro veces speaker TEDx."><span class="v-idx">08</span><img class="v-avatar" src="images/clients/jonatan-loidi.jpg" alt=""><span class="v-text"><span class="v-name">Jonatan Loidi</span><span class="v-role">Speaker en liderazgo y experiencia del cliente</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Ale Melamed" data-img="images/clients/ale-melamed.jpg" data-title="Futuro del trabajo" data-link="https://www.instagram.com/melamedaleok/" data-desc="Autor de best-sellers y conferencista internacional, Ale es un experto en el futuro del trabajo y el desarrollo del talento. Ayuda a organizaciones y personas a navegar la transformación digital."><span class="v-idx">09</span><img class="v-avatar" src="images/clients/ale-melamed.jpg" alt=""><span class="v-text"><span class="v-name">Ale Melamed</span><span class="v-role">Futuro del trabajo</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Pato Jebsen" data-img="images/clients/pato-jebsen.jpg" data-title="E-commerce y mundo laboral" data-link="https://www.instagram.com/patriciajebsen/" data-desc="Especialista en e-commerce y transformación digital, Pato ayuda a empresas a potenciar sus ventas online. Es también una aguda observadora del mundo laboral y las nuevas dinámicas de trabajo."><span class="v-idx">10</span><img class="v-avatar" src="images/clients/pato-jebsen.jpg" alt=""><span class="v-text"><span class="v-name">Pato Jebsen</span><span class="v-role">E-commerce y mundo laboral</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Tomi Balmaceda" data-img="images/clients/tomi-balmaceda.jpg" data-title="Filósofo y periodista" data-link="https://www.instagram.com/capitanintriga/" data-desc="Doctor en Filosofía y periodista, Tomi es un referente en la cultura pop y digital. Analiza con agudeza las tendencias, la tecnología y cómo moldean nuestra identidad y comunicación."><span class="v-idx">11</span><img class="v-avatar" src="images/clients/tomi-balmaceda.jpg" alt=""><span class="v-text"><span class="v-name">Tomi Balmaceda</span><span class="v-role">Filósofo y periodista</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Meli Masnatta" data-img="images/clients/meli-masnatta.jpg" data-title="Educación, IA e inclusión" data-link="https://www.instagram.com/melinamasnatta/" data-desc="Cofundadora de 'Chicas en Tecnología', Meli es una emprendedora social premiada que trabaja para cerrar la brecha de género en el ecosistema tecnológico."><span class="v-idx">12</span><img class="v-avatar" src="images/clients/meli-masnatta.jpg" alt=""><span class="v-text"><span class="v-name">Meli Masnatta</span><span class="v-role">Educación, IA e inclusión</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Carlos Sosa" data-img="images/clients/carlos-sosa.jpg" data-title="Referente en liderazgo" data-link="https://www.instagram.com/carlossosa.liderazgo/" data-desc="Creador de Funcionalmente y autor de 'Liderazgo 360°', Carlos lleva más de 20 años acompañando a líderes del mundo corporativo y deportivo. Es especialista en liderazgo y equipos de alto rendimiento."><span class="v-idx">13</span><img class="v-avatar" src="images/clients/carlos-sosa.jpg" alt=""><span class="v-text"><span class="v-name">Carlos Sosa</span><span class="v-role">Referente en liderazgo</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Diego Urfeig" data-img="images/clients/diego-urfeig.jpg" data-title="E-commerce, datos e IA" data-link="https://www.instagram.com/diegourfeig/" data-desc="Economista y científico de datos, Diego dirigió durante más de ocho años la Cámara Argentina de Comercio Electrónico, donde impulsó Hot Sale y Cyber Monday. Hoy lidera la transformación con IA en Ukelele."><span class="v-idx">14</span><img class="v-avatar" src="images/clients/diego-urfeig.jpg" alt=""><span class="v-text"><span class="v-name">Diego Urfeig</span><span class="v-role">E-commerce, datos e IA</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Gaita González" data-img="images/clients/gaita-gonzalez.jpg" data-title="Speaker y consultor en estrategia" data-link="https://www.instagram.com/juliangaitagonzalez/" data-desc="Director en GrupoSet y consultor en estrategia y gestión de empresas, Julián 'Gaita' González es speaker TEDx y embajador de la cultura Disney en Latinoamérica."><span class="v-idx">15</span><img class="v-avatar" src="images/clients/gaita-gonzalez.jpg" alt=""><span class="v-text"><span class="v-name">Gaita González</span><span class="v-role">Speaker y consultor en estrategia</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Sebastián Koroch" data-img="images/clients/sebastian-koroch.jpg" data-title="Especialista en marketing y ventas" data-link="https://x.com/SebastianKoroch" data-desc="Licenciado en Comercialización y magíster en Administración, Sebastián es director de programas ejecutivos y profesor de posgrado en la UCA, donde fue elegido mejor profesor de posgrado. Es consultor en GrupoSet."><span class="v-idx">16</span><img class="v-avatar" src="images/clients/sebastian-koroch.jpg" alt=""><span class="v-text"><span class="v-name">Sebastián Koroch</span><span class="v-role">Especialista en marketing y ventas</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Agustín Gimenez" data-img="images/clients/agustin-gimenez.jpg" data-title="Marketing digital y negocios" data-link="https://www.instagram.com/agimenezzz/" data-desc="Especialista en marketing digital y redes sociales, Agustín trabajó con grandes marcas desde Meta y es cofundador de Bridge To Asia. Es keynote speaker sobre marcas, tecnología y negocios."><span class="v-idx">17</span><img class="v-avatar" src="images/clients/agustin-gimenez.jpg" alt=""><span class="v-text"><span class="v-name">Agustín Gimenez</span><span class="v-role">Marketing digital y negocios</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Jerónimo Pino" data-img="images/clients/jeronimo-pino.jpg" data-title="Conferencias y experiencias" data-link="https://www.linkedin.com/in/jer%C3%B3nimo-pino-05746a14b/" data-desc="Cofundador y director de Cacique Group, Jerónimo conecta empresas con speakers que inspiran. Creó el Summit IA Human Future, uno de los encuentros sobre inteligencia artificial más importantes de la región."><span class="v-idx">18</span><img class="v-avatar" src="images/clients/jeronimo-pino.jpg" alt=""><span class="v-text"><span class="v-name">Jerónimo Pino</span><span class="v-role">Conferencias y experiencias</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
-        <li class="reveal"><button class="voice" type="button" data-name="Evenpro" data-img="images/clients/evenpro-logo.png" data-logo data-title="Conferencias y contenidos para eventos" data-link="https://www.instagram.com/evenproconferencias/" data-desc="Evenpro conecta a empresas con speakers de primer nivel y desarrolla contenidos para eventos corporativos: conferencias, moderadores y producciones sobre liderazgo, innovación, tecnología y más."><span class="v-idx">19</span><img class="v-avatar v-logo" src="images/clients/evenpro-iso.png" alt=""><span class="v-text"><span class="v-name">Evenpro</span><span class="v-role">Conferencias y contenidos para eventos</span></span><span class="v-arrow" aria-hidden="true">↗</span></button></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Santi Bilinkis" data-img="images/fotos/santi-bilinkis.webp" data-title="Tecnólogo y emprendedor" data-link="https://www.instagram.com/s.bilinkis/"><span class="v-idx">01</span><img class="v-avatar" src="images/mini/santi-bilinkis.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Santi Bilinkis</span><span class="v-role">Tecnólogo y emprendedor</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Autor y conferencista, Santi es una de las voces más influyentes sobre el impacto de la tecnología en la sociedad. Explora cómo la innovación transforma nuestras vidas, el trabajo y el futuro de la humanidad.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Claudio Zuchovicki" data-img="images/fotos/claudio-zuchovicki.webp" data-title="Analista financiero" data-link="https://www.instagram.com/czuchovicki/"><span class="v-idx">02</span><img class="v-avatar" src="images/mini/claudio-zuchovicki.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Claudio Zuchovicki</span><span class="v-role">Analista financiero</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Gerente de Desarrollo de la Bolsa de Comercio de Buenos Aires, Claudio es un destacado analista financiero que traduce la complejidad de los mercados a un lenguaje accesible para todos.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Mateo Salvatto" data-img="images/fotos/mateo-salvatto.webp" data-title="Emprendedor tecnológico y divulgador" data-link="https://www.instagram.com/mateons/"><span class="v-idx">03</span><img class="v-avatar" src="images/mini/mateo-salvatto.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Mateo Salvatto</span><span class="v-role">Emprendedor tecnológico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Campeón de robótica y fundador de Asteroid Technologies, Mateo creó Háblalo, una app que ayuda a personas con dificultades para comunicarse. Es una de las voces jóvenes más escuchadas sobre tecnología, educación y emprendimiento.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Andrés Rieznik" data-img="images/fotos/andres-rieznik.webp" data-title="Físico, neurocientífico y divulgador" data-link="https://www.instagram.com/andresrieznik/"><span class="v-idx">04</span><img class="v-avatar" src="images/mini/andres-rieznik.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Andrés Rieznik</span><span class="v-role">Físico, neurocientífico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Doctor en Física e investigador en neurociencias, Andrés es profesor en la Universidad Torcuato Di Tella y cruza ciencia, matemática y magia para explicar cómo funciona la mente. Conduce La Liga de la Ciencia, ganadora del Martín Fierro.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Fabricio Ballarini" data-img="images/fotos/fabricio-ballarini.webp" data-title="Neurocientífico y divulgador" data-link="https://www.instagram.com/fabballarini/"><span class="v-idx">05</span><img class="v-avatar" src="images/mini/fabricio-ballarini.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Fabricio Ballarini</span><span class="v-role">Neurocientífico y divulgador</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Biólogo e investigador del CONICET, Fabricio estudia cómo funciona la memoria y es autor de 'REC. Por qué recordamos lo que recordamos y olvidamos lo que olvidamos'. Es una voz habitual en radio y televisión, donde acerca la neurociencia a todo el mundo.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Fredi Vivas" data-img="images/fotos/fredi-vivas.webp" data-title="Especialista en inteligencia artificial" data-link="https://www.instagram.com/fredi_vivas/"><span class="v-idx">06</span><img class="v-avatar" src="images/mini/fredi-vivas.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Fredi Vivas</span><span class="v-role">Especialista en inteligencia artificial</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Ingeniero en sistemas y CEO de RockingData, Fredi es autor de tres libros sobre inteligencia artificial, entre ellos '¿Cómo piensan las máquinas?' y 'Generación IA'. Enseña en la Universidad de San Andrés y explica la IA en un lenguaje que entiende todo el mundo.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Joan Cwaik" data-img="images/fotos/joan-cwaik.webp" data-title="Divulgador tecnológico y autor" data-link="https://www.instagram.com/joancwaik/"><span class="v-idx">07</span><img class="v-avatar" src="images/mini/joan-cwaik.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Joan Cwaik</span><span class="v-role">Divulgador tecnológico y autor</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Especialista en tecnologías emergentes y autor de 'El Dilema Humano'. Joan es un referente en la divulgación sobre cómo la inteligencia artificial, la Web3 y la innovación digital están redefiniendo nuestro mundo.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Jonatan Loidi" data-img="images/fotos/jonatan-loidi.webp" data-title="Speaker en liderazgo y experiencia del cliente" data-link="https://www.instagram.com/jonatanloidi/"><span class="v-idx">08</span><img class="v-avatar" src="images/mini/jonatan-loidi.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Jonatan Loidi</span><span class="v-role">Speaker en liderazgo y experiencia del cliente</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Fundador y CEO de GrupoSet, Jonatan dio más de 700 conferencias en 20 países y es autor de nueve libros. Referente en liderazgo, ventas y experiencia del cliente, fue cuatro veces speaker TEDx.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Ale Melamed" data-img="images/fotos/ale-melamed.webp" data-title="Futuro del trabajo" data-link="https://www.instagram.com/melamedaleok/"><span class="v-idx">09</span><img class="v-avatar" src="images/mini/ale-melamed.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Ale Melamed</span><span class="v-role">Futuro del trabajo</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Autor de best-sellers y conferencista internacional, Ale es un experto en el futuro del trabajo y el desarrollo del talento. Ayuda a organizaciones y personas a navegar la transformación digital.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Pato Jebsen" data-img="images/fotos/pato-jebsen.webp" data-title="E-commerce y mundo laboral" data-link="https://www.instagram.com/patriciajebsen/"><span class="v-idx">10</span><img class="v-avatar" src="images/mini/pato-jebsen.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Pato Jebsen</span><span class="v-role">E-commerce y mundo laboral</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Especialista en e-commerce y transformación digital, Pato ayuda a empresas a potenciar sus ventas online. Es también una aguda observadora del mundo laboral y las nuevas dinámicas de trabajo.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Tomi Balmaceda" data-img="images/fotos/tomi-balmaceda.webp" data-title="Filósofo y periodista" data-link="https://www.instagram.com/capitanintriga/"><span class="v-idx">11</span><img class="v-avatar" src="images/mini/tomi-balmaceda.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Tomi Balmaceda</span><span class="v-role">Filósofo y periodista</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Doctor en Filosofía y periodista, Tomi es un referente en la cultura pop y digital. Analiza con agudeza las tendencias, la tecnología y cómo moldean nuestra identidad y comunicación.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Meli Masnatta" data-img="images/fotos/meli-masnatta.webp" data-title="Educación, IA e inclusión" data-link="https://www.instagram.com/melinamasnatta/"><span class="v-idx">12</span><img class="v-avatar" src="images/mini/meli-masnatta.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Meli Masnatta</span><span class="v-role">Educación, IA e inclusión</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Cofundadora de 'Chicas en Tecnología', Meli es una emprendedora social premiada que trabaja para cerrar la brecha de género en el ecosistema tecnológico.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Carlos Sosa" data-img="images/fotos/carlos-sosa.webp" data-title="Referente en liderazgo" data-link="https://www.instagram.com/carlossosa.liderazgo/"><span class="v-idx">13</span><img class="v-avatar" src="images/mini/carlos-sosa.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Carlos Sosa</span><span class="v-role">Referente en liderazgo</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Creador de Funcionalmente y autor de 'Liderazgo 360°', Carlos lleva más de 20 años acompañando a líderes del mundo corporativo y deportivo. Es especialista en liderazgo y equipos de alto rendimiento.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Diego Urfeig" data-img="images/fotos/diego-urfeig.webp" data-title="E-commerce, datos e IA" data-link="https://www.instagram.com/diegourfeig/"><span class="v-idx">14</span><img class="v-avatar" src="images/mini/diego-urfeig.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Diego Urfeig</span><span class="v-role">E-commerce, datos e IA</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Economista y científico de datos, Diego dirigió durante más de ocho años la Cámara Argentina de Comercio Electrónico, donde impulsó Hot Sale y Cyber Monday. Hoy lidera la transformación con IA en Ukelele.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Gaita González" data-img="images/fotos/gaita-gonzalez.webp" data-title="Speaker y consultor en estrategia" data-link="https://www.instagram.com/juliangaitagonzalez/"><span class="v-idx">15</span><img class="v-avatar" src="images/mini/gaita-gonzalez.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Gaita González</span><span class="v-role">Speaker y consultor en estrategia</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Director en GrupoSet y consultor en estrategia y gestión de empresas, Julián 'Gaita' González es speaker TEDx y embajador de la cultura Disney en Latinoamérica.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Sebastián Koroch" data-img="images/fotos/sebastian-koroch.webp" data-title="Especialista en marketing y ventas" data-link="https://x.com/SebastianKoroch"><span class="v-idx">16</span><img class="v-avatar" src="images/mini/sebastian-koroch.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Sebastián Koroch</span><span class="v-role">Especialista en marketing y ventas</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Licenciado en Comercialización y magíster en Administración, Sebastián es director de programas ejecutivos y profesor de posgrado en la UCA, donde fue elegido mejor profesor de posgrado. Es consultor en GrupoSet.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Agustín Gimenez" data-img="images/fotos/agustin-gimenez.webp" data-title="Marketing digital y negocios" data-link="https://www.instagram.com/agimenezzz/"><span class="v-idx">17</span><img class="v-avatar" src="images/mini/agustin-gimenez.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Agustín Gimenez</span><span class="v-role">Marketing digital y negocios</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Especialista en marketing digital y redes sociales, Agustín trabajó con grandes marcas desde Meta y es cofundador de Bridge To Asia. Es keynote speaker sobre marcas, tecnología y negocios.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Jerónimo Pino" data-img="images/fotos/jeronimo-pino.webp" data-title="Conferencias y experiencias" data-link="https://www.linkedin.com/in/jer%C3%B3nimo-pino-05746a14b/"><span class="v-idx">18</span><img class="v-avatar" src="images/mini/jeronimo-pino.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Jerónimo Pino</span><span class="v-role">Conferencias y experiencias</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Cofundador y director de Cacique Group, Jerónimo conecta empresas con speakers que inspiran. Creó el Summit IA Human Future, uno de los encuentros sobre inteligencia artificial más importantes de la región.</p></li>
+        <li class="reveal"><button class="voice" type="button" data-name="Evenpro" data-img="images/fotos/evenpro.png" data-logo data-title="Conferencias y contenidos para eventos" data-link="https://www.instagram.com/evenproconferencias/"><span class="v-idx">19</span><img class="v-avatar v-logo" src="images/mini/evenpro.webp" alt="" width="44" height="44" loading="lazy"><span class="v-text"><span class="v-name">Evenpro</span><span class="v-role">Conferencias y contenidos para eventos</span></span><span class="v-arrow" aria-hidden="true">↗</span></button><p class="v-bio" hidden>Evenpro conecta a empresas con speakers de primer nivel y desarrolla contenidos para eventos corporativos: conferencias, moderadores y producciones sobre liderazgo, innovación, tecnología y más.</p></li>
       </ul>
 
-      <div class="cursor-img" aria-hidden="true"><img src="" alt=""></div>
+      <div class="cursor-img" aria-hidden="true"><img alt="" width="200" height="250"></div>
 
       <dialog class="voice-dialog" id="voice-dialog" aria-labelledby="vd-name">
         <button class="vd-close" type="button" aria-label="Cerrar">✕</button>
-        <div class="vd-media"><img class="vd-img" src="" alt=""></div>
+        <div class="vd-media"><img class="vd-img" alt="" width="200" height="250"></div>
         <div>
           <h3 id="vd-name" class="vd-name"></h3>
           <p class="vd-title"></p>
@@ -310,7 +386,7 @@
 
       <div class="about-grid">
         <figure class="about-photo" data-sp="cover" data-range="0 .5">
-          <img src="images/equipo-zaple.jpg" alt="El equipo de Zaple en la oficina" loading="lazy" width="1500" height="1170">
+          <img src="images/equipo-zaple.webp" srcset="images/equipo-zaple-800.webp 800w, images/equipo-zaple.webp 1500w" sizes="(max-width: 1320px) 92vw, 1210px" alt="El equipo de Zaple en la oficina de Córdoba" loading="lazy" width="1500" height="1170">
         </figure>
         <ul class="values">
           <li class="value reveal" style="--d:0"><span class="value-ico">✦</span><h3>Excelencia</h3><p>Cada frame importa.</p></li>
@@ -347,6 +423,5 @@
     <div class="wordmark" aria-hidden="true">zaple</div>
   </footer>
 
-  <script src="main.js" defer></script>
 </body>
 </html>

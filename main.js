@@ -4,9 +4,8 @@
   const nativeScrollAnims = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
   const isMobile = () => matchMedia('(max-width: 760px)').matches;
 
-  // --- Entrada del hero ---
-  setTimeout(() => document.body.classList.add('is-loaded'), 30);
-
+  // Lo que no hace falta para ver la primera pantalla espera a que la página termine de cargar
+  const whenLoaded = fn => document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true });
 
   // --- Palabras de "Nosotros" (cada una con su índice) ---
   document.querySelectorAll('[data-words]').forEach(el => {
@@ -63,8 +62,6 @@
   function updateStory() {
     story.classList.toggle('is-short', story.getBoundingClientRect().top < -40);
   }
-  addEventListener('scroll', updateStory, { passive: true });
-  updateStory();
 
   // --- Reveals al entrar en pantalla ---
   const revealObserver = new IntersectionObserver(entries => {
@@ -75,8 +72,15 @@
     revealObserver.observe(el);
   });
 
-  // --- Contador "12M+" ---
+  // --- Animaciones de fondo: en pausa mientras su sección no se ve ---
+  const pauseObserver = new IntersectionObserver(entries => {
+    for (const e of entries) e.target.classList.toggle('fuera', !e.isIntersecting);
+  });
+  document.querySelectorAll('.hero, .marquee, .cta').forEach(s => pauseObserver.observe(s));
+
+  // --- Contador de views: el HTML trae la cifra real (es lo que lee Google); acá arranca de 0 y sube ---
   const counter = document.querySelector('.count');
+  if (!reduceMotion) counter.textContent = '0';
   new IntersectionObserver((entries, obs) => {
     if (!entries[0].isIntersecting) return;
     obs.disconnect();
@@ -89,14 +93,38 @@
     requestAnimationFrame(tick);
   }, { threshold: .6 }).observe(counter);
 
-  // --- Videos: sólo se reproducen cuando están en pantalla ---
+  // --- Videos: nada se baja hasta que hace falta ---
+  // Cada video trae preload="none" y su portada en data-poster. Cuando la sección se acerca
+  // se piden las portadas, y de los clips se va adelantando la bajada de los que siguen,
+  // para que al llegar ya arranquen. Con "ahorro de datos" activado no se adelanta nada.
+  const saveData = !!navigator.connection?.saveData;
+  const showPoster = v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
+  const warmUp = v => { if (!v) return; showPoster(v); if (!saveData && v.preload === 'none') v.preload = 'auto'; };
+  const clips = [...document.querySelectorAll('.clip video')];
+  const storyVideo = document.querySelector('.frame video');
+  const whenNear = (el, margin, fn) => new IntersectionObserver((entries, obs) => {
+    if (entries.some(e => e.isIntersecting)) { obs.disconnect(); fn(); }
+  }, { rootMargin: margin }).observe(el);
+
+  // Se reproducen sólo cuando están en pantalla
   const videoObserver = new IntersectionObserver(entries => {
     for (const e of entries) {
       const v = e.target;
-      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      if (!e.isIntersecting) { v.pause(); continue; }
+      showPoster(v);
+      v.play().catch(() => {});
+      const i = clips.indexOf(v);
+      if (i >= 0) { warmUp(clips[i + 1]); warmUp(clips[i + 2]); }
     }
   }, { threshold: .35 });
-  document.querySelectorAll('.clip video, .frame video').forEach(v => { v.removeAttribute('autoplay'); videoObserver.observe(v); });
+  whenLoaded(() => {
+    document.querySelectorAll('.phone video, .clip video, .frame video').forEach(v => videoObserver.observe(v));
+    whenNear(story, '20% 0px', () => warmUp(storyVideo));
+    whenNear(results, '150% 0px', () => {
+      clips.forEach(showPoster); clips.slice(0, 2).forEach(warmUp);
+      results.querySelectorAll('.clip-who img').forEach(img => { img.loading = 'eager'; }); // el desplazamiento horizontal las dejaría para último momento
+    });
+  });
 
   // --- Sonido ---
   // Hero y Proceso: suena el video que más se ve y el sonido pasa al siguiente al scrollear.
@@ -151,13 +179,16 @@
     }
     if (next !== audible) setAudible(next);
   }
-  let soundTicking = false;
-  addEventListener('scroll', () => {
-    if (!soundTicking) { soundTicking = true; requestAnimationFrame(() => { soundTicking = false; updateSound(); }); }
-  }, { passive: true });
-  addEventListener('resize', updateSound);
-  addEventListener('load', updateSound);
-  updateSound();
+  // Una sola medición por cuadro para todo lo que depende del scroll
+  let scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => { scrollTicking = false; updateStory(); updateSound(); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  whenLoaded(onScroll);
 
   function onGesture(e) {
     if (!waitingGesture || e.target.closest('.phone, .frame, .clip-media')) return; // el toque sobre un video lo resuelve toggleSound
@@ -227,6 +258,10 @@
     if (!cursorImg.classList.contains('is-on')) { cx = tx; cy = ty; }
     if (!rafId) rafId = requestAnimationFrame(follow);
   });
+  // Las fotos se piden cuando la lista se acerca, para que la tarjeta aparezca al instante
+  if (matchMedia('(hover: hover)').matches) whenLoaded(() => whenNear(voiceList, '100% 0px', () => {
+    document.querySelectorAll('.voice').forEach(v => { const im = new Image(); im.fetchPriority = 'low'; im.src = v.dataset.img; });
+  }));
   document.querySelectorAll('.voice').forEach(v => {
     v.addEventListener('pointerenter', () => {
       cursorImgEl.src = v.dataset.img;
@@ -244,7 +279,8 @@
   const networkOf = url => url.includes('instagram.com') ? 'Instagram' : url.includes('linkedin.com') ? 'LinkedIn' : url.includes('x.com') ? 'X' : 'redes';
   document.querySelectorAll('.voice').forEach(v => {
     v.addEventListener('click', () => {
-      const { name, img, title, desc, link } = v.dataset;
+      const { name, img, title, link } = v.dataset;
+      const desc = v.nextElementSibling.textContent; // la bio vive en el HTML, así Google la lee
       const isLogo = 'logo' in v.dataset;
       vdMedia.classList.toggle('is-logo', isLogo);
       vdImg.src = img;
